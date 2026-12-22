@@ -122,14 +122,18 @@ From the owner's brief, 2026-10-04. Quotes are the owner's words.
   No mode shows a console, a schematic or a repair game to a player who did not walk to it, and no
   separate "tour" holds the walking while the game holds the consoles. Picking a station from a menu
   or a tab may walk the body there, never teleport the view into the console.
-- **The tabletop version is a second game, played as a board game** (owner, 2026-12-22: "lets add a javascript
-  version, I think we went too far in one direction. I wanted the game to feel more analog", "ship interiors are
-  pre-render only, we want the players to treat this like a board game, in person, assisted with touch screen, mouse
-  keyboard etc", "fully networked, nat punch through p2p or server"). It is JavaScript and web first, with native
-  builds kept possible. THE LAW above and the "One game" rule bind the 3D game; in the tabletop version nobody walks
-  the ship, its interior is shown only as pre-rendered images, and its consoles are analog panels, not the flat glance
-  consoles of section 10. Everything else here holds. Changes: `tabletop-game`, `tabletop-consoles`,
-  `tabletop-repairs`, `tabletop-network`; mockup `docs/mockups/tabletop.html`.
+- **The bridge-room version is a second game, played live by people in one room** (owner, 2026-12-22: "lets add a
+  javascript version, I think we went too far in one direction. I wanted the game to feel more analog", "I'm looking for a
+  more realtime experience, not a table top game, where each player is in front of a station console, with one TV hving the
+  scehmatic of the ship, and another screen being the main viewport that heml", "that helm manages", "ship interiors are
+  pre-render only", "fully networked, nat punch through p2p or server"). It is JavaScript and web first, with native builds
+  kept possible. It runs in real time: no rounds, dice or pawns. One screen shows the ship's schematic, one is the view out
+  that Helm flies and chooses, and each player has a station's console on their own device. THE LAW above and the "One
+  game" rule bind the 3D game; in the bridge-room version nobody walks the ship, its interior is shown only as
+  pre-rendered images, its consoles are analog panels, not the flat glance consoles of section 10, and every station shares
+  one neutral panel with its colour only as a small accent ("stations should just have accent colors, more subtle, not
+  fully colored"). Everything else here holds. Changes: `bridge-room-game`, `bridge-room-consoles`,
+  `bridge-room-repairs`, `bridge-room-network`; mockup `docs/mockups/bridge-room.html`.
 
 ## 2. Performance, and what the Raspberry Pis are for
 
@@ -518,7 +522,7 @@ Before claiming anything is done, run what applies:
 | Consoles' Tern model is the low poly model's | `python3 tools/ships/console_model.py --check` |
 | Mockup screenshots | `node tools/mockups/shoot.mjs` |
 | No z-fighting in the mockups | `node tools/mockups/zfight.mjs docs/mockups/*.html` |
-| Tabletop rules and page | `node --test tools/tabletop/rules.test.mjs`, `node tools/tabletop/play_check.cjs` |
+| Bridge-room simulation and page | `node --test tools/bridge-room/sim.test.mjs`, `node tools/bridge-room/play_check.cjs` |
 | Console fonts and style are the mockup's | `python3 tools/ui/fonts.py --check`, `python3 tools/ui/console_style.py --check` |
 | Engine consoles match their mockup | `python3 tools/consoles/compare.py DIR --max-pct 2.5 --max-missing 10` on the mockup's saved states drawn by `sc-client --console-fixture` (`scripts/check.sh` step 13; `openspec/changes/console-parity` design 4) |
 | Engine, and every row above | `scripts/check.sh` (format, clippy with warnings as errors, the workspace's tests with the headless render tests, then the rows above, the shader modules and the engine data) |

@@ -1,6 +1,6 @@
 # Panel kit
 
-Fleet Command's analog panel kit, copied unchanged for the tabletop consoles (`tabletop-consoles`).
+Fleet Command's analog panel kit, copied unchanged for the bridge-room consoles (`bridge-room-consoles`).
 
 | Here | Source | Revision | Copied |
 | --- | --- | --- | --- |

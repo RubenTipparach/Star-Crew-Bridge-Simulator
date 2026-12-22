@@ -1,0 +1,30 @@
+{
+  "step_s": 0.1, "mission_s": 720, "hull_max": 20, "stress_max": 3,
+  "output_chips": [5, 6, 7, 8, 9], "output_heat_per_min": [-3, -1.5, 0.5, 2, 4], "heat_max": 10, "vent_heat_per_s": 0.4, "vent_power": 2,
+  "shield_charge_per_chip": 2, "shield_max": 5, "shield_charge_per_s": 0.16,
+  "turn_deg_s": 16, "turn_per_chip_deg_s": 5, "roll_deg_s": 40, "speed_per_chip_m_s": 26, "thruster_m_s": 16, "accel_m_s2": 18,
+  "beam_range_m": 1500, "beam_cone_deg": 52, "beam_charge_per_chip_s": 0.018, "beam_damage": 3, "beam_match": 1, "beam_miss": 0.35, "weak_bonus": 1,
+  "torpedo_damage": 4, "torpedo_range_m": 1800, "torpedo_cone_deg": 25, "torpedo_speed_m_s": 320, "torpedo_max": 2,
+  "party_s": 3, "party_range_m": 1200, "party_stun_s": 14, "party_wait_s": 45,
+  "team_speed_m_s": 1.7, "locked_speed_share": 0.5, "team_fire_s": 7, "fire_breaks_s": 22, "boarders_break_s": 16, "boarder_fight_s": 7,
+  "band_s": 75, "freq_s": 50, "intent_s": 14, "stale_air_stress_per_s": 0.04, "strain_per_s": 0.05, "bench_s": 45,
+  "raider": {"name": "Raider", "hull": 120, "speed_m_s": 52, "turn_deg_s": 20, "range_m": 1400, "cone_deg": 45, "reload_s": 8.5, "damage": 4, "surrender_hull": 10},
+  "rocks": {"count": 16, "spread_m": 2300, "radius_m": [40, 150], "bump_hull": 1},
+  "rooms": {
+    "bridge":      {"side": "fore", "action": "", "every_s": 0, "game": "patch"},
+    "warpcore":    {"side": "aft",  "action": "Boost the core: 2 more power, more heat", "every_s": 0, "game": "patch"},
+    "transporter": {"side": "stbd", "action": "Ready to beam aboard the raider", "every_s": 0, "game": "tune"},
+    "medical":     {"side": "stbd", "action": "Treating strain in this team", "every_s": 0, "game": "tune"},
+    "environment": {"side": "port", "action": "Smothering fires from here", "every_s": 9, "game": "valves"},
+    "armory":      {"side": "port", "action": "Arming: security fights faster", "every_s": 0, "game": "fuse"},
+    "turret_p":    {"side": "port", "action": "On the port gun: it charges faster", "every_s": 0, "game": "fuse"},
+    "turret_s":    {"side": "stbd", "action": "On the starboard gun: it charges faster", "every_s": 0, "game": "fuse"},
+    "torpedo":     {"side": "fore", "action": "Loading a torpedo", "every_s": 36, "game": "crank"},
+    "airlock":     {"side": "stbd", "action": "Spacewalk: patching the hull", "every_s": 30, "game": "bolts"},
+    "shuttle":     {"side": "aft",  "action": "Launching a decoy", "every_s": 35, "game": "bolts"},
+    "psych":       {"side": "stbd", "action": "Talking down the most strained team", "every_s": 0, "game": "tune"},
+    "recreation":  {"side": "port", "action": "Resting: every team moves faster", "every_s": 0, "game": "fuse"},
+    "kitchen":     {"side": "port", "action": "Hot meals: every team calms down", "every_s": 0, "game": "valves"},
+    "holodeck":    {"side": "port", "action": "Rehearsing: 15 s more on the next repair", "every_s": 20, "game": "patch"}
+  }
+}
