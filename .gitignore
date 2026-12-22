@@ -17,3 +17,6 @@ docs/screenshots/parity/*-compare.png
 docs/screenshots/parity/parity-report.json
 # A server's matchmaker host key (sc-server --list): a secret of that machine, never committed
 /settings/host-key
+
+# The bridge-room art is rendered to PNG and packed to WebP (tools/bridge-room/pack_art.py)
+assets/bridge-room/**/*.png

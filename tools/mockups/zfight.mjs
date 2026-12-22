@@ -41,7 +41,7 @@ const PLANE_M = 0.005, MIN_OVERLAP_M2 = 1e-4, CELL_M = 0.5;
 
 /** The page's triangles: [{ mesh, role, p: [9 numbers] }]. */
 async function trianglesOf(browser, file) {
-  const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
+  const page = await browser.newPage({ viewport: { width: 1000, height: 600 } });
   await page.route("https://cdn.jsdelivr.net/npm/**", (route) => {
     const rel = route.request().url().replace("https://cdn.jsdelivr.net/npm/", "").split("?")[0];
     route.fulfill({ body: fs.readFileSync(path.join(CACHE, rel)), contentType: "application/javascript" });

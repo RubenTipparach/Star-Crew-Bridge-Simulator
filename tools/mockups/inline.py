@@ -69,6 +69,10 @@ block, { covers, images: { <file>: data URI } }, for pages that open a machine f
 station wears, written by tools/decals/build_decals.py) into a <script id="ship-decals"
 type="application/json"> block, { decals, images: { <file>: data URI } } (repairs-on-deck 3f).
 
+"bridge-room" bundles the bridge-room version (bridge-room-game): every data/bridge-room/*.json by name, and every
+assets/bridge-room/**/*.webp as a data URI keyed by its path without the extension (written by
+tools/bridge-room/pack_art.py from the Blender renders), into <script id="bridge-room" type="application/json">.
+
 --check rewrites nothing and fails when a page holds a stale copy. Documentation tooling, standard
 library only.
 
@@ -95,7 +99,7 @@ from panel_catalog import load_catalog
 SCREENS = os.path.join(ROOT, "assets", "textures", "screens", "screens.json")
 CACHE = os.path.join(ROOT, "docs", "mockups", "cache")
 LIGHTBAKE = os.path.join(LIB, "lightbake.js")
-MARK = re.compile(r"(<!-- INLINE (layout:[a-z0-9_-]+|lib:[a-z0-9_-]+|data:[a-z0-9_-]+(?:/[a-z0-9_-]+)+|bakecache:[a-z0-9_-]+|shipkit|materials|panels(?::[a-z0-9_-]+)?|screens|repairs|decals|models:[a-z0-9_-]+|glb:[a-z0-9_/-]+|tex:[a-z0-9_/-]+|manifest:[a-z0-9_-]+|font:[a-z0-9_-]+) BEGIN -->)(.*?)(<!-- INLINE \2 END -->)", re.S)
+MARK = re.compile(r"(<!-- INLINE (layout:[a-z0-9_-]+|lib:[a-z0-9_-]+|data:[a-z0-9_-]+(?:/[a-z0-9_-]+)+|bakecache:[a-z0-9_-]+|shipkit|materials|panels(?::[a-z0-9_-]+)?|screens|repairs|decals|bridge-room|models:[a-z0-9_-]+|glb:[a-z0-9_/-]+|tex:[a-z0-9_/-]+|manifest:[a-z0-9_-]+|font:[a-z0-9_-]+) BEGIN -->)(.*?)(<!-- INLINE \2 END -->)", re.S)
 
 
 def png_uri(path):
@@ -261,6 +265,17 @@ def block(kind):
                 ui[stem] = png_uri(os.path.join(base, stem + ".png"))
         text = json.dumps({"manifest": manifest, "layers": layers, "ui": ui}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
         return f'\n<script id="ship-panels" type="application/json">\n{text}\n</script>\n'
+    if kind == "bridge-room":
+        base = os.path.join(ROOT, "assets", "bridge-room")
+        bundle = {"images": {}}
+        for path in sorted(glob.glob(os.path.join(ROOT, "data", "bridge-room", "*.json"))):
+            with open(path, encoding="utf-8") as f:
+                bundle[os.path.basename(path)[:-5]] = json.load(f)
+        for path in sorted(glob.glob(os.path.join(base, "*", "*.webp"))):
+            with open(path, "rb") as f:
+                bundle["images"][os.path.relpath(path, base)[:-5].replace(os.sep, "/")] = "data:image/webp;base64," + base64.b64encode(f.read()).decode("ascii")
+        text = json.dumps(bundle, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+        return f'\n<script id="bridge-room" type="application/json">\n{text}\n</script>\n'
     if kind == "repairs":
         base = os.path.join(ROOT, "assets", "textures", "repairs")
         with open(os.path.join(base, "covers.json"), encoding="utf-8") as f:

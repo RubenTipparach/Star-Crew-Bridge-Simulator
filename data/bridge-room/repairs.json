@@ -1,0 +1,19 @@
+{
+  "w_px": 640, "h_px": 560, "time_s": 45,
+  "games": {
+    "patch":  {"name": "Patch bay", "how": "Drag each cable to its socket. Your partner reads the wiring.", "partner": "Read out which top socket goes to which bottom socket.",
+               "items": [{"t":"jacks","x":88,"y":120,"n":5,"dx":116},{"t":"jacks","x":88,"y":440,"n":5,"dx":116}]},
+    "valves": {"name": "Valve balance", "how": "Turn the wheels until all three needles sit where your partner says. Each wheel also pulls on its neighbour.", "partner": "Read out where each needle must sit.",
+               "items": [{"t":"gauge","id":"g0","x":116,"y":136,"r":88},{"t":"gauge","id":"g1","x":320,"y":136,"r":88},{"t":"gauge","id":"g2","x":524,"y":136,"r":88},
+                         {"t":"hub","x":116,"y":400,"r":92},{"t":"hub","x":320,"y":400,"r":92},{"t":"hub","x":524,"y":400,"r":92}]},
+    "fuse":   {"name": "Fuse box", "how": "Tell your partner which lamps are lit. Pull the fuse they name, then fit the colour they name.", "partner": "Find the lamp pattern. Say which fuse to pull and which colour goes in.",
+               "items": [{"t":"jacks","x":146,"y":74,"n":4,"dx":116},
+                         {"t":"bays","x":92,"y":214,"n":4,"dx":152,"w":104,"h":70},{"t":"bays","x":92,"y":324,"n":4,"dx":152,"w":104,"h":70},{"t":"bays","x":92,"y":470,"n":4,"dx":152,"w":104,"h":70}]},
+    "crank":  {"name": "Loading crank", "how": "Wind the crank to raise the torpedo. Lock it at each height your partner calls.", "partner": "Call the three heights in order.",
+               "items": [{"t":"well","x":54,"y":52,"w":150,"h":456},{"t":"hub","x":424,"y":240,"r":120},{"t":"key","x":300,"y":436,"w":250,"h":84}]},
+    "tune":   {"name": "Pattern lock", "how": "Shape the wave to match your partner's. They can see it, you cannot.", "partner": "Describe this wave: how many peaks, how tall, and where it starts.",
+               "items": [{"t":"well","x":36,"y":36,"w":568,"h":260},{"t":"knob","x":130,"y":430,"r":88},{"t":"knob","x":320,"y":430,"r":88},{"t":"knob","x":510,"y":430,"r":88}]},
+    "bolts":  {"name": "Hull plate", "how": "Tighten the bolts in the order your partner reads. Three pulls each. A wrong bolt loosens the lot.", "partner": "Read out the tightening order, one bolt at a time.",
+               "items": [{"t":"patchplate","x":110,"y":84,"w":420,"h":392},{"t":"seats","r":36,"pts":[[176,150],[320,130],[464,150],[464,410],[320,430],[176,410]]}]}
+  }
+}

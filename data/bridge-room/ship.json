@@ -1,0 +1,22 @@
+{
+  "id": "wayfarer", "name": "Wayfarer",
+  "hull_m": [[21.6,-1.6],[21.6,1.6],[19.4,4.2],[13.4,6.2],[5.6,9.9],[-6,10.4],[-14,10.2],[-21,9.2],[-22.4,6.6],[-22.4,-6.6],[-21,-9.2],[-14,-10.2],[-6,-10.4],[5.6,-9.9],[13.4,-6.2],[19.4,-4.2]],
+  "rooms": [
+    {"id":"bridge","name":"Bridge","section":"fore","poly":[[13.4,-5.1],[18.7,-3.5],[20.6,-1.2],[20.6,1.2],[18.7,3.5],[13.4,5.1]],"floor":"#3c4654","lamp":"#ffe2b0"},
+    {"id":"armory","name":"Armory","section":"fore","poly":[[5.4,1.2],[12.8,1.2],[12.8,5.2],[5.4,8.6]],"floor":"#5a3a34","lamp":"#ffb58a"},
+    {"id":"torpedo","name":"Torpedo launchers","section":"fore","poly":[[5.4,-8.6],[12.8,-5.2],[12.8,-1.2],[5.4,-1.2]],"floor":"#4a4038","lamp":"#ff9d6a"},
+    {"id":"recreation","name":"Recreation","section":"mid","poly":[[-0.8,1.2],[4.8,1.2],[4.8,5.2],[-0.8,5.2]],"floor":"#2f5a48","lamp":"#ffd08a"},
+    {"id":"psych","name":"Psych ward","section":"mid","poly":[[-0.8,-5.2],[4.8,-5.2],[4.8,-1.2],[-0.8,-1.2]],"floor":"#7a6a8a","lamp":"#e4c8ff"},
+    {"id":"turret_p","name":"Port turret","section":"mid","poly":[[-3.2,5.8],[4.8,5.8],[4.8,9.0],[-3.2,9.6]],"floor":"#4c4f52","lamp":"#ffc07a"},
+    {"id":"turret_s","name":"Starboard turret","section":"mid","poly":[[-3.2,-9.6],[4.8,-9.0],[4.8,-5.8],[-3.2,-5.8]],"floor":"#4c4f52","lamp":"#ffc07a"},
+    {"id":"kitchen","name":"Kitchen","section":"mid","poly":[[-6.8,1.2],[-1.4,1.2],[-1.4,5.2],[-6.8,5.2]],"floor":"#b9a98a","lamp":"#fff0cc"},
+    {"id":"medical","name":"Medical","section":"mid","poly":[[-6.8,-5.2],[-1.4,-5.2],[-1.4,-1.2],[-6.8,-1.2]],"floor":"#b8c8c8","lamp":"#e0ffff"},
+    {"id":"environment","name":"Environment control","section":"aft","poly":[[-12.8,1.2],[-7.4,1.2],[-7.4,5.2],[-12.8,5.2]],"floor":"#3f5a3a","lamp":"#c8ff9a"},
+    {"id":"transporter","name":"Transporter bay","section":"aft","poly":[[-12.8,-5.2],[-7.4,-5.2],[-7.4,-1.2],[-12.8,-1.2]],"floor":"#35506a","lamp":"#9adcff"},
+    {"id":"holodeck","name":"Holodeck","section":"aft","poly":[[-12.8,5.8],[-3.8,5.8],[-3.8,9.6],[-12.8,9.5]],"floor":"#15140f","lamp":"#ffe07a"},
+    {"id":"airlock","name":"Airlock","section":"aft","poly":[[-12.8,-9.5],[-3.8,-9.6],[-3.8,-5.8],[-12.8,-5.8]],"floor":"#55524a","lamp":"#ffd24a"},
+    {"id":"warpcore","name":"Warp core","section":"aft","poly":[[-21.4,-8.4],[-13.4,-9.4],[-13.4,1.6],[-21.4,1.6]],"floor":"#2c3440","lamp":"#7ae8ff"},
+    {"id":"shuttle","name":"Shuttle bay","section":"aft","poly":[[-21.4,2.2],[-13.4,2.2],[-13.4,9.4],[-21.4,8.4]],"floor":"#5c5f62","lamp":"#fff2d8"}
+  ],
+  "corridor": [[-13.0,-0.9],[13.0,-0.9],[13.0,0.9],[-13.0,0.9]]
+}

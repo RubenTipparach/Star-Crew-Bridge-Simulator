@@ -35,6 +35,9 @@ python3 tools/exterior_windows.py --check
 step "7. mockups hold the current layout"
 python3 tools/mockups/inline.py --check
 python3 tools/ships/console_model.py --check
+step "7b. the bridge-room simulation, and its page played across several screens (bridge-room-game)"
+node --test tools/bridge-room/sim.test.mjs
+node tools/bridge-room/play_check.cjs
 step "8. shader modules match their sources"
 python3 tools/sokol_shaders.py --check
 step "9. engine data"
