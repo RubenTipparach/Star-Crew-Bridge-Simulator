@@ -1,0 +1,25 @@
+{
+  "hull_max": 20, "stress_max": 3, "rounds_max": 12, "timer_s": 90,
+  "output_chips": [5, 6, 7, 8, 9], "output_heat": [-2, -1, 0, 1, 2], "heat_max": 10, "vent_heat": 4,
+  "shield_charge_per_chip": 2, "shield_max": 5,
+  "hit_faces_base": 3, "freq_match_faces": 1, "freq_miss_faces": -1, "far_range_hexes": 4, "far_faces": -1, "beam_range_hexes": 6,
+  "torpedo_damage": 4, "torpedo_range_hexes": 5,
+  "raider": {"name": "Raider", "hull": 26, "dice": 6, "hit_faces": 3, "speed": 2, "surrender_hull": 4},
+  "rooms": {
+    "bridge":      {"side": "fore", "action": "", "game": "patch"},
+    "warpcore":    {"side": "aft",  "action": "Boost: +2 power next round, +1 heat", "game": "patch"},
+    "transporter": {"side": "stbd", "action": "Beam a security team aboard the raider", "game": "tune"},
+    "medical":     {"side": "stbd", "action": "Treat: this team drops 2 stress", "game": "tune"},
+    "environment": {"side": "port", "action": "Scrub: put out one fire", "game": "valves"},
+    "armory":      {"side": "port", "action": "Arm: security teams roll 1 more die this round", "game": "fuse"},
+    "turret_p":    {"side": "port", "action": "Man the gun: 1 extra die to port", "game": "fuse"},
+    "turret_s":    {"side": "stbd", "action": "Man the gun: 1 extra die to starboard", "game": "fuse"},
+    "torpedo":     {"side": "fore", "action": "Load a torpedo", "game": "crank"},
+    "airlock":     {"side": "stbd", "action": "Spacewalk: patch 1 hull", "game": "bolts"},
+    "shuttle":     {"side": "aft",  "action": "Decoy: the raider rolls 1 fewer die", "game": "bolts"},
+    "psych":       {"side": "stbd", "action": "Talk it out: the most stressed team drops 2", "game": "tune"},
+    "recreation":  {"side": "port", "action": "Blow off steam: bank 1 reroll", "game": "fuse"},
+    "kitchen":     {"side": "port", "action": "Hot meal: every team drops 1 stress", "game": "valves"},
+    "holodeck":    {"side": "port", "action": "Rehearse: the next repair gets 15 s more", "game": "patch"}
+  }
+}

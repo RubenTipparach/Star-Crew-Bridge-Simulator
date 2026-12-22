@@ -35,6 +35,9 @@ python3 tools/exterior_windows.py --check
 step "7. mockups hold the current layout"
 python3 tools/mockups/inline.py --check
 python3 tools/ships/console_model.py --check
+step "7b. tabletop rules, and the tabletop page played through its own controls (tabletop-game)"
+node --test tools/tabletop/rules.test.mjs
+node tools/tabletop/play_check.cjs
 step "8. shader modules match their sources"
 python3 tools/sokol_shaders.py --check
 step "9. engine data"
